@@ -1,6 +1,10 @@
 <?php
 include_once('db_conn.php');
 
+if (!defined('BASE_URL')) {
+    define('BASE_URL', '/e-dsr/');
+}
+
 if (isset($_POST['login'])) {
     $username = $_POST['user'];
     $password = $_POST['pass'];
@@ -45,22 +49,13 @@ if (isset($_POST['login'])) {
             header("Location: " . BASE_URL . "pages/welcome_page.php");
             exit();
         } else {
-            echo '<script>
-                    window.location.href = "' . BASE_URL . 'index.php";
-                    alert("Login failed. Invalid username or password!!");
-                  </script>';
+            header("Location: " . BASE_URL . "index.php?error=invalid_credentials");
+            exit();
         }
     } else {
-        echo '<script>
-                window.location.href = "' . BASE_URL . 'index.php";
-                alert("Login failed. Invalid username or password!!");
-              </script>';
+        header("Location: " . BASE_URL . "index.php?error=invalid_credentials");
+        exit();
     }
-}
-
-
-if (!defined('BASE_URL')) {
-    define('BASE_URL', 'http://192.168.3.12/e-dsr/');
 }
 
 // First-time login handler

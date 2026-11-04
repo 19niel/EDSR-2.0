@@ -59,6 +59,46 @@ include('php/autoLogin.php');
 
     <!-- Theme toggle JS -->
     <script src="js/theme-toggle.js"></script>
+
+    <!-- Login Error Toast -->
+    <?php if (isset($_GET['error']) && $_GET['error'] === 'invalid_credentials'): ?>
+    <div id="loginToast" class="login-toast" role="alert" aria-live="assertive">
+        <div class="login-toast-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+        </div>
+        <div class="login-toast-body">
+            <div class="login-toast-title">Wrong Login Credentials</div>
+            <div class="login-toast-message">The username or password you entered is incorrect. Please contact the admin if you experience trouble logging in.</div>
+        </div>
+        <button type="button" class="login-toast-close" onclick="closeLoginToast()" aria-label="Close">&times;</button>
+    </div>
+    <script>
+        function closeLoginToast() {
+            var toast = document.getElementById('loginToast');
+            if (toast) {
+                toast.classList.remove('show');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            var toast = document.getElementById('loginToast');
+            if (toast) {
+                setTimeout(function() {
+                    toast.classList.add('show');
+                }, 50);
+                setTimeout(closeLoginToast, 6000);
+            }
+            // Clean up the URL query parameter without reloading
+            if (window.history.replaceState) {
+                var cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
+            }
+        });
+    </script>
+    <?php endif; ?>
 </body>
 
 </html>

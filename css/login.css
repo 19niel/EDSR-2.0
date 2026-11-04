@@ -339,6 +339,96 @@ input[type="submit"]:active {
 }
 
 /* --------------------------------------------------------------------------
+   Toast Notification (Login Error)
+   -------------------------------------------------------------------------- */
+.login-toast {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    max-width: 400px;
+    width: calc(100% - 3rem);
+    background: var(--login-card);
+    color: var(--login-text);
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-left: 4px solid #DC2626;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+[data-theme="dark"] .login-toast {
+    border-color: rgba(248, 113, 113, 0.3);
+    border-left: 4px solid #F87171;
+}
+
+.login-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.login-toast-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(220, 38, 38, 0.12);
+    color: #DC2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+[data-theme="dark"] .login-toast-icon {
+    background: rgba(248, 113, 113, 0.16);
+    color: #F87171;
+}
+
+.login-toast-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.login-toast-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--login-text);
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
+}
+
+.login-toast-message {
+    font-size: 0.8rem;
+    color: var(--login-muted);
+    line-height: 1.45;
+}
+
+.login-toast-close {
+    background: transparent;
+    border: none;
+    color: var(--login-muted);
+    cursor: pointer;
+    padding: 2px;
+    font-size: 1.15rem;
+    line-height: 1;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+    flex-shrink: 0;
+}
+
+.login-toast-close:hover {
+    color: var(--login-text);
+    background: rgba(100, 116, 139, 0.15);
+}
+
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 480px) {
@@ -346,5 +436,13 @@ input[type="submit"]:active {
     .login-card {
         padding: 2rem 1.25rem;
         border-radius: 14px;
+    }
+
+    .login-toast {
+        top: 1rem;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+        max-width: none;
     }
 }
