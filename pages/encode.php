@@ -57,7 +57,7 @@
                     </div>
                     
                     <div class="row py-3">
-                        <form action="../php/encodeAccount.php" method="POST">
+                        <form action="../php/encodeAccount.php" method="POST" enctype="multipart/form-data">
                             
                             <!-- Segment 1: Pipeline Information -->
                             <div class="card p-4 shadow-sm mb-4">
@@ -350,6 +350,12 @@
                                     <div class="col-lg-8 col-xl-6">
                                         <label for="projectAddress" class="form-label">Project Address <span class="req">*</span></label>
                                         <input type="text" class="form-control" id="projectAddress" name="projectAddress" required/>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <label for="projectAttachment" class="form-label">Project Attachment (PDF)</label>
+                                        <input type="file" class="form-control" id="projectAttachment" name="projectAttachment" accept="application/pdf,.pdf" />
+                                        <div class="form-text small">PDF only, max 10 MB.</div>
                                     </div>
                                 </div>
                             </div>

@@ -105,7 +105,7 @@
                 </div>
                 
                 <div class="row py-3">
-                    <form id="editEncodeForm" action="../php/editEncodeAccount.php" method="POST">
+                    <form id="editEncodeForm" action="../php/editEncodeAccount.php" method="POST" enctype="multipart/form-data">
                         <input type="hidden" name="editEncode" value="true">
                         <input type="hidden" name="encodeId" id="encodeId" value="<?php echo htmlspecialchars($row['id'] ?? ''); ?>">
                         <input type="hidden" name="is_admin_edit" id="isAdminEdit" value="false">
@@ -421,6 +421,33 @@
                                 <div class="col-lg-8 col-xl-6">
                                     <label for="projectAddress" class="form-label">Project Address<span class="req">*</span></label>
                                     <input type="text" class="form-control" id="projectAddress" name="projectAddress" disabled value="<?php echo htmlspecialchars($row['projAddress'] ?? ''); ?>" required/>
+                                </div>
+
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <label for="projectAttachment" class="form-label">Project Attachment (PDF)</label>
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <?php if (!empty($row['project_attachment'])): 
+                                            $attachmentUrl = '../php/viewAttachment.php?id=' . (int)($row['id'] ?? 0);
+                                        ?>
+                                            <a href="<?php echo $attachmentUrl; ?>" target="_blank" rel="noopener noreferrer" title="Click to view full PDF" class="d-inline-block border rounded overflow-hidden shadow-sm position-relative flex-shrink-0" style="width: 64px; height: 64px; background: var(--surface-muted);">
+                                                <embed src="<?php echo $attachmentUrl; ?>#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf" style="width: 100%; height: 100%; pointer-events: none; display: block;" />
+                                            </a>
+                                            <div class="d-flex flex-column gap-1 min-width-0" style="min-width: 0;">
+                                                <a href="<?php echo $attachmentUrl; ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1 align-self-start">
+                                                    <i class="fa-solid fa-file-pdf"></i> View PDF
+                                                </a>
+                                                <span class="text-muted small text-truncate" style="max-width: 160px;" title="<?php echo htmlspecialchars(basename($row['project_attachment'])); ?>">
+                                                    <?php echo htmlspecialchars(basename($row['project_attachment'])); ?>
+                                                </span>
+                                            </div>
+                                        <?php else: ?>
+                                            <span class="text-muted small fst-italic">No PDF attached</span>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div id="projectAttachmentUploadWrapper" style="display: none;">
+                                        <input type="file" class="form-control form-control-sm" id="projectAttachment" name="projectAttachment" accept="application/pdf,.pdf" disabled />
+                                        <div class="form-text small">Upload a new PDF to overwrite the current file (max 10 MB).</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -774,6 +801,12 @@
                 document.getElementById('addProductEntry').removeAttribute('disabled');
                 document.getElementById('addContactEntry').disabled = false;
                 document.getElementById('addContactEntry').removeAttribute('disabled');
+
+                // Show the PDF replacement upload field when admin unlocks master fields
+                var attachmentWrapper = document.getElementById('projectAttachmentUploadWrapper');
+                if (attachmentWrapper) {
+                    attachmentWrapper.style.display = 'block';
+                }
                 
                 var adminBtn = document.querySelector("button[onclick='verifyAdminPassword()']");
                 adminBtn.className = "btn btn-primary px-3 fw-medium d-flex align-items-center gap-2 shadow-sm rounded-3";

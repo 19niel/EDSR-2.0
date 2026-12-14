@@ -1,5 +1,6 @@
 <?php
 include('db_conn.php');
+include('attachmentHelper.php');
 
 $sql1 = "SELECT * FROM encoded WHERE is_deleted = 0";
 $accountResult = mysqli_query($conn, $sql1);
@@ -135,6 +136,14 @@ if (isset($_POST['editEncode'])) {
                 WHERE id = '$id';";
                 
         $masterUpdateSuccess = mysqli_query($conn, $masterSql);
+
+        // Handle optional replacement PDF attachment (Admin-authorized edit only)
+        if ($masterUpdateSuccess && !empty($id)) {
+            $uploadResult = handleProjectPdfUpload($conn, (int)$id, 'projectAttachment');
+            if (!$uploadResult['ok']) {
+                echo '<script>alert("Master record updated, but attachment failed: ' . addslashes($uploadResult['error']) . '");</script>';
+            }
+        }
     } else {
         // If not an admin edit, sync the core progress tracks back up into the parent layout row tracker layer
         if (!empty($id)) {

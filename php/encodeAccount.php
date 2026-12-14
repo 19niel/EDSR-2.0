@@ -1,5 +1,6 @@
 <?php
 include('db_conn.php');
+include('attachmentHelper.php');
 
 if (isset($_POST['encodeAccount'])) {
 
@@ -233,6 +234,10 @@ if (isset($_POST['encodeAccount'])) {
     $encodedID = mysqli_insert_id($conn);
     mysqli_stmt_close($stmt);
 
+    // Handle optional Project Details PDF attachment
+    $uploadResult = handleProjectPdfUpload($conn, $encodedID, 'projectAttachment');
+    $attachmentWarning = (!$uploadResult['ok']) ? "\\nNote: Attachment was not saved (" . addslashes($uploadResult['error']) . ")." : "";
+
     // ====================================================
     // INSERT SUBMISSION INTO ENCODED_LOGS TABLE
     // ====================================================
@@ -299,7 +304,7 @@ if (isset($_POST['encodeAccount'])) {
 
     echo '
     <script>
-        alert("Account, Products, and Initial History Log Added Successfully.");
+        alert("Account, Products, and Initial History Log Added Successfully.' . $attachmentWarning . '");
         window.location.href = "/e-dsr/pages/encode.php";
     </script>
     ';
